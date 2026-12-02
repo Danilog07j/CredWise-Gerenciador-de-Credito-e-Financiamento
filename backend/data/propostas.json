@@ -1,0 +1,90 @@
+[
+  {
+    "id": "b8e41f60-3a9d-4c27-9e55-71d0c6a2b8f4",
+    "criadoEm": "2026-11-05T14:40:08.092Z",
+    "cliente": {
+      "nome": "Juliana Prado",
+      "cpf": "55566677788"
+    },
+    "modalidade": "VEICULO",
+    "valor": 48000,
+    "prazo": 48,
+    "taxaMensal": 1.5,
+    "sistema": "PRICE",
+    "parcela": 1410,
+    "totalPago": 67680,
+    "totalJuros": 19680,
+    "status": "APROVADA"
+  },
+  {
+    "id": "e07a92c3-d514-4b8e-a3f6-9c2158b0e7d1",
+    "criadoEm": "2026-11-09T11:05:47.733Z",
+    "cliente": {
+      "nome": "Marília Silva",
+      "cpf": "12345678910"
+    },
+    "modalidade": "IMOBILIARIO",
+    "valor": 320000,
+    "prazo": 240,
+    "taxaMensal": 0.95,
+    "sistema": "SAC",
+    "parcela": 4373.33,
+    "ultimaParcela": 1346,
+    "totalPago": 686320,
+    "totalJuros": 366320,
+    "status": "SIMULADA"
+  },
+  {
+    "id": "1f6b3d58-82e7-4a09-b4c1-d35a7e9f2c60",
+    "criadoEm": "2026-11-10T16:22:31.508Z",
+    "cliente": {
+      "nome": "Thiago Nogueira",
+      "cpf": "99988877766"
+    },
+    "modalidade": "PESSOAL",
+    "valor": 8000,
+    "prazo": 12,
+    "taxaMensal": 2.5,
+    "sistema": "SAC",
+    "parcela": 866.67,
+    "ultimaParcela": 683.33,
+    "totalPago": 9300,
+    "totalJuros": 1300,
+    "status": "RECUSADA",
+    "motivoRecusa": "Renda insuficiente para o valor solicitado"
+  },
+  {
+    "id": "cb26d50a-0779-410a-9891-0d6b87af65f0",
+    "criadoEm": "2026-11-13T16:12:18.864Z",
+    "cliente": {
+      "nome": "Teste",
+      "cpf": "00011122233"
+    },
+    "modalidade": "PESSOAL",
+    "valor": 10000,
+    "prazo": 12,
+    "taxaMensal": 2,
+    "sistema": "PRICE",
+    "parcela": 945.6,
+    "totalPago": 11347.2,
+    "totalJuros": 1347.2,
+    "status": "SIMULADA"
+  },
+  {
+    "id": "0e7aaf69-a55e-4f86-93c1-1c80beb47e8a",
+    "criadoEm": "2026-11-13T16:27:04.944Z",
+    "cliente": {
+      "nome": "Teste",
+      "cpf": "00011122233"
+    },
+    "modalidade": "PESSOAL",
+    "valor": 10000,
+    "prazo": 12,
+    "taxaMensal": 2,
+    "sistema": "PRICE",
+    "parcela": 945.6,
+    "totalPago": 11347.2,
+    "totalJuros": 1347.2,
+    "status": "SIMULADA"
+  }
+]
