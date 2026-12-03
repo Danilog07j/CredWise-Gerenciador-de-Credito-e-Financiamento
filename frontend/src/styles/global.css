@@ -179,6 +179,10 @@ input[type="range"] { width: 100%; accent-color: var(--petroleo); margin-top: 0.
 .simulador { display: grid; grid-template-columns: 400px 1fr; gap: 1.6rem; align-items: start; }
 .simulador__form { position: sticky; top: 92px; display: grid; gap: 0.4rem; }
 .simulador__resultado { display: grid; gap: 1.4rem; min-width: 0; }
+.simulador__form--unico { position: static; max-width: 640px; margin-inline: auto; }
+.simulador__previa { display: grid; gap: 1.4rem; min-width: 0; max-width: 900px; margin-inline: auto; }
+.simulador__acoes { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.simulador__acoes .botao--cheio { flex: 1 1 220px; }
 
 /* ===== Resultado, barra horizontal e indicadores ===== */
 .resultado { display: grid; gap: 1rem; }

@@ -39,6 +39,7 @@ function Simulador({ modalidade, propostaEdicao }) {
   const [errosCliente, setErrosCliente] = useState({});
   const [mensagem, setMensagem] = useState(null);
   const [salvando, setSalvando] = useState(false);
+  const [previa, setPrevia] = useState(false);
 
   // O que foi digitado fica salvo: recarregar a página não apaga o formulário
   useEffect(() => {
@@ -58,6 +59,18 @@ function Simulador({ modalidade, propostaEdicao }) {
   const { erros, resultado, tabela } = useSimulacao(dados);
 
   const aoMudar = (campo, texto) => setForm((atual) => ({ ...atual, [campo]: texto }));
+
+  const verPrevia = () => {
+    setMensagem(null);
+    setPrevia(true);
+    window.scrollTo({ top: 0 });
+  };
+
+  const voltarParaEditar = () => {
+    setMensagem(null);
+    setPrevia(false);
+    window.scrollTo({ top: 0 });
+  };
 
   const salvar = async () => {
     setMensagem(null);
@@ -83,12 +96,47 @@ function Simulador({ modalidade, propostaEdicao }) {
     } catch (erro) {
       if (erro instanceof ErroValidacao) {
         setErrosCliente({ nome: erro.erros.nome, cpf: erro.erros.cpf });
+        setPrevia(false); // os dados do cliente estão no formulário
       }
       setMensagem({ tipo: "erro", texto: erro.message });
     } finally {
       setSalvando(false);
     }
   };
+
+  if (previa && resultado) {
+    return (
+      <div className="container pagina">
+        <header className="pagina__topo">
+          <div>
+            <h1>Prévia da simulação</h1>
+            <p>Confira o resultado de {modalidade.rotulo.toLowerCase()}. Gostou? Salve a proposta; se não, volte e ajuste os valores.</p>
+          </div>
+        </header>
+
+        <div className="simulador__previa">
+          <div className="simulador__acoes">
+            <button type="button" className="botao botao--grande" onClick={voltarParaEditar}>
+              Voltar e ajustar valores
+            </button>
+            <button type="button" className="botao botao--grande botao--cheio" onClick={salvar} disabled={salvando}>
+              {salvando ? "Salvando..." : editando ? "Atualizar proposta" : "Salvar proposta"}
+            </button>
+          </div>
+
+          {mensagem && (
+            <Aviso tipo={mensagem.tipo} titulo={mensagem.tipo === "sucesso" ? "Proposta salva" : "Não foi possível salvar"}>
+              {mensagem.texto}{" "}
+              {mensagem.tipo === "sucesso" && <Link to="/financiamentos">Ver em Financiamentos</Link>}
+            </Aviso>
+          )}
+
+          <ResultadoSimulacao {...dados} resultado={resultado} />
+          <TabelaAmortizacao linhas={tabela} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container pagina">
@@ -98,7 +146,7 @@ function Simulador({ modalidade, propostaEdicao }) {
           <p>
             {editando
               ? `Altere os valores de ${propostaEdicao.cliente.nome}. Os cálculos são refeitos ao salvar.`
-              : "Vamos simular? Ajuste os campos e veja o resultado na hora. Para guardar a proposta, preencha os dados do cliente."}
+              : "Vamos simular? Preencha os campos e veja a prévia quando quiser."}
           </p>
         </div>
         <Ilustracao nome={modalidade.slug} className="ilustracao--topo" />
@@ -106,45 +154,30 @@ function Simulador({ modalidade, propostaEdicao }) {
 
       <SeletorModalidade selecionada={modalidade.chave} bloqueado={editando} />
 
-      <div className="simulador">
-        <section className="cartao simulador__form" aria-label="Dados da simulação">
-          <FormularioSimulacao
-            modalidade={modalidade}
-            form={form}
-            aoMudar={aoMudar}
-            erros={erros}
-            mostrarCliente
-            cliente={cliente}
-            aoMudarCliente={setCliente}
-            errosCliente={errosCliente}
-          />
-          <button
-            type="button"
-            className="botao botao--grande botao--cheio"
-            onClick={salvar}
-            disabled={salvando || !resultado}
-          >
-            {salvando ? "Salvando..." : editando ? "Atualizar proposta" : "Salvar proposta"}
-          </button>
-          {mensagem && (
-            <Aviso tipo={mensagem.tipo} titulo={mensagem.tipo === "sucesso" ? "Proposta salva" : "Não foi possível salvar"}>
-              {mensagem.texto}{" "}
-              {mensagem.tipo === "sucesso" && <Link to="/financiamentos">Ver em Financiamentos</Link>}
-            </Aviso>
-          )}
-        </section>
-
-        <div className="simulador__resultado">
-          {resultado ? (
-            <>
-              <ResultadoSimulacao {...dados} resultado={resultado} />
-              <TabelaAmortizacao linhas={tabela} />
-            </>
-          ) : (
-            <Aviso tipo="info" titulo="Resultado indisponível">Corrija os campos destacados no formulário para ver a simulação.</Aviso>
-          )}
-        </div>
-      </div>
+      <section className="cartao simulador__form simulador__form--unico" aria-label="Dados da simulação">
+        <FormularioSimulacao
+          modalidade={modalidade}
+          form={form}
+          aoMudar={aoMudar}
+          erros={erros}
+          mostrarCliente
+          cliente={cliente}
+          aoMudarCliente={setCliente}
+          errosCliente={errosCliente}
+        />
+        <button
+          type="button"
+          className="botao botao--grande botao--cheio"
+          onClick={verPrevia}
+          disabled={!resultado}
+        >
+          Ver prévia da simulação
+        </button>
+        {!resultado && <p className="formulario__nota">Corrija os campos destacados para liberar a prévia.</p>}
+        {mensagem && mensagem.tipo === "erro" && (
+          <Aviso tipo="erro" titulo="Não foi possível salvar">{mensagem.texto}</Aviso>
+        )}
+      </section>
     </div>
   );
 }
