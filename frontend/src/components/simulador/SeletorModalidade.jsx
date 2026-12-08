@@ -3,12 +3,13 @@ import { LISTA_MODALIDADES } from "../../config/modalidades.js";
 import { formatarMoeda, formatarPercentual } from "../../utils/formatadores.js";
 import Icone from "../common/Icone.jsx";
 import Ilustracao from "../common/Ilustracao.jsx";
+import Revelar from "../common/Revelar.jsx";
 
 // Três cartões de modalidade. Cada um leva à simulação correspondente.
 export default function SeletorModalidade({ selecionada, bloqueado = false, comImagem = false }) {
   return (
     <ul className="seletor">
-      {LISTA_MODALIDADES.map((m) => {
+      {LISTA_MODALIDADES.map((m, indice) => {
         const ativa = m.chave === selecionada;
         const conteudo = (
           <>
@@ -27,7 +28,7 @@ export default function SeletorModalidade({ selecionada, bloqueado = false, comI
           </>
         );
         return (
-          <li key={m.chave}>
+          <Revelar as="li" key={m.chave} atraso={indice * 90}>
             {bloqueado ? (
               <span className={ativa ? "seletor__cartao seletor__cartao--ativo" : "seletor__cartao seletor__cartao--bloqueado"}>
                 {conteudo}
@@ -41,7 +42,7 @@ export default function SeletorModalidade({ selecionada, bloqueado = false, comI
                 {conteudo}
               </Link>
             )}
-          </li>
+          </Revelar>
         );
       })}
     </ul>

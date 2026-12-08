@@ -3,6 +3,8 @@ import { simular } from "../calculos/index.js";
 import BarraValores from "../components/common/BarraValores.jsx";
 import Carrossel from "../components/common/Carrossel.jsx";
 import Icone from "../components/common/Icone.jsx";
+import Revelar from "../components/common/Revelar.jsx";
+import { BarrasCrescentes, SimboloCredWise } from "../components/layout/Logo.jsx";
 import SeletorModalidade from "../components/simulador/SeletorModalidade.jsx";
 import { formatarMoeda, formatarPercentual } from "../utils/formatadores.js";
 
@@ -12,6 +14,8 @@ const price = simular({ ...BASE, sistema: "PRICE" });
 const sac = simular({ ...BASE, sistema: "SAC" });
 const taxaMenor = simular({ ...BASE, taxaMensal: 1.5, sistema: "PRICE" });
 const prazoCurto = simular({ ...BASE, prazo: 36, sistema: "PRICE" });
+
+const FATOS = ["Sem criar conta", "Price e SAC", "Pessoal, veicular e imobiliário"];
 
 const SLIDES = [
   {
@@ -25,7 +29,7 @@ const SLIDES = [
   },
   {
     id: "veicular",
-    tema: "petroleo",
+    tema: "verde",
     titulo: "Seu próximo veículo, com as contas em dia",
     texto: "Compare Price e SAC e descubra quanto você economiza em juros escolhendo o prazo certo.",
     ilustracao: "veicular",
@@ -34,7 +38,7 @@ const SLIDES = [
   },
   {
     id: "imobiliario",
-    tema: "verde",
+    tema: "claro",
     titulo: "A casa própria cabe no seu planejamento?",
     texto: "Prazos longos pedem atenção: veja a primeira e a última parcela e o total de juros de cada cenário.",
     ilustracao: "imobiliario",
@@ -43,7 +47,7 @@ const SLIDES = [
   },
   {
     id: "comparar",
-    tema: "azul",
+    tema: "ardosia",
     titulo: "Não sabe qual escolher? Compare as três",
     texto: "Use o mesmo valor e o mesmo prazo e veja lado a lado parcelas, juros e custo total.",
     ilustracao: "comparar",
@@ -53,26 +57,29 @@ const SLIDES = [
 ];
 
 const PASSOS = [
-  { icone: "seta", titulo: "Escolha o tipo de crédito", texto: "Pessoal, veicular ou imobiliário: cada um já vem com limites e uma taxa de partida." },
-  { icone: "calculadora", titulo: "Simule e ajuste", texto: "Mude valor, prazo, taxa e sistema. O resultado e a tabela mês a mês se atualizam na hora." },
-  { icone: "comparar", titulo: "Compare e guarde", texto: "Salve as propostas, compare as modalidades e volte quando quiser: tudo fica no seu navegador." },
+  { titulo: "Escolha o tipo de crédito", texto: "Pessoal, veicular ou imobiliário: cada um já vem com limites e uma taxa de partida." },
+  { titulo: "Simule e ajuste", texto: "Mude valor, prazo, taxa e sistema. O resultado e a tabela mês a mês se atualizam na hora." },
+  { titulo: "Compare e guarde", texto: "Salve as propostas, compare as modalidades e volte quando quiser: tudo fica no seu navegador." },
 ];
 
 const IMPACTOS = [
   {
     icone: "calculadora",
     titulo: "Sistema de amortização",
-    texto: `No exemplo, o SAC paga ${formatarMoeda(price.totalJuros - sac.totalJuros)} a menos de juros que o Price, mas começa com uma parcela ${formatarMoeda(sac.primeiraParcela - price.primeiraParcela)} maior.`,
+    numero: formatarMoeda(price.totalJuros - sac.totalJuros),
+    texto: `a menos de juros no SAC do que no Price. Em troca, a primeira parcela é ${formatarMoeda(sac.primeiraParcela - price.primeiraParcela)} maior.`,
   },
   {
     icone: "grafico",
     titulo: "Taxa de juros",
-    texto: `Reduzir a taxa de 2,0% para 1,5% ao mês diminui o total pago em ${formatarMoeda(price.totalPago - taxaMenor.totalPago)}.`,
+    numero: formatarMoeda(price.totalPago - taxaMenor.totalPago),
+    texto: "a menos no total pago ao reduzir a taxa de 2,0% para 1,5% ao mês.",
   },
   {
     icone: "relogio",
     titulo: "Prazo",
-    texto: `Pagar em 36 meses em vez de 48 poupa ${formatarMoeda(price.totalJuros - prazoCurto.totalJuros)} em juros, com parcelas ${formatarMoeda(prazoCurto.parcela - price.parcela)} mais altas.`,
+    numero: formatarMoeda(price.totalJuros - prazoCurto.totalJuros),
+    texto: `a menos de juros pagando em 36 meses em vez de 48, com parcelas ${formatarMoeda(prazoCurto.parcela - price.parcela)} mais altas.`,
   },
 ];
 
@@ -88,115 +95,156 @@ export default function PaginaInicio() {
     <>
       <section className="heroi">
         <div className="container heroi__grade">
-          <div className="heroi__texto">
-            <span className="heroi__selo"><i className="ponto ponto--juros" />Simulador de crédito gratuito</span>
-            <h1>Vamos descobrir quanto o seu crédito realmente custa?</h1>
+          <Revelar className="heroi__texto">
+            <span className="rotulo"><BarrasCrescentes />Simulador de crédito gratuito</span>
+            <h1>
+              Veja quanto o seu crédito <span className="destaque">realmente custa</span>
+            </h1>
             <p>
               Simule crédito pessoal, veicular ou imobiliário em poucos cliques, veja a parcela mês a mês e compare as
               opções com calma. Serve para quem planeja a vida financeira e para quem cuida do caixa de uma empresa.
-              Sem criar conta.
             </p>
             <div className="heroi__acoes">
               <Link to="/simulador/pessoal" className="botao botao--grande">Começar a simular</Link>
-              <Link to="/ajuda" className="botao botao--contorno botao--grande">Como funcionam os cálculos</Link>
+              <Link to="/ajuda" className="botao botao--claro botao--grande">Como funcionam os cálculos</Link>
             </div>
-          </div>
+            <ul className="heroi__fatos">
+              {FATOS.map((fato) => (
+                <li key={fato}><Icone nome="check" tamanho={18} />{fato}</li>
+              ))}
+            </ul>
+          </Revelar>
 
-          <aside className="heroi__exemplo cartao" aria-label="Exemplo de simulação">
-            <p className="texto-suave">Um exemplo: veículo de {formatarMoeda(BASE.valor)} em {BASE.prazo} meses, 2% ao mês, Price</p>
-            <p className="heroi__total">{formatarMoeda(price.totalPago)}</p>
-            <p className="texto-suave">
-              é o total pago. Os juros representam {formatarPercentual(price.percentualJuros)} do valor financiado.
-            </p>
-            <BarraValores valor={BASE.valor} juros={price.totalJuros} />
-          </aside>
+          <Revelar atraso={150} className="heroi__visual">
+            <div className="cartao-credito" aria-hidden="true">
+              <div className="cartao-credito__topo">
+                <SimboloCredWise tamanho={34} />
+                <span>Financiamento veicular</span>
+              </div>
+              <span className="cartao-credito__chip" />
+              <p className="cartao-credito__valor">{formatarMoeda(BASE.valor)}</p>
+              <div className="cartao-credito__rodape">
+                <span>{BASE.prazo}x no Price</span>
+                <span>{formatarPercentual(BASE.taxaMensal, 1)} a.m.</span>
+              </div>
+            </div>
+            <aside className="heroi__exemplo cartao" aria-label="Exemplo de simulação">
+              <p className="texto-suave">Total pago no exemplo ao lado</p>
+              <p className="heroi__total">{formatarMoeda(price.totalPago)}</p>
+              <p className="texto-suave">
+                Os juros representam {formatarPercentual(price.percentualJuros)} do valor financiado.
+              </p>
+              <BarraValores valor={BASE.valor} juros={price.totalJuros} />
+            </aside>
+          </Revelar>
+        </div>
+      </section>
+
+      <section className="secao">
+        <div className="container">
+          <Revelar className="secao__topo">
+            <span className="rotulo rotulo--verde"><BarrasCrescentes />Modalidades</span>
+            <h2>Escolha o tipo de crédito</h2>
+            <p className="secao__intro">Cada modalidade tem limites de valor, prazo e taxa próprios. É só clicar na que combina com você.</p>
+          </Revelar>
+          <SeletorModalidade comImagem />
         </div>
       </section>
 
       <section className="container secao secao--carrossel">
-        <Carrossel slides={SLIDES} />
-      </section>
-
-      <section className="container secao secao--curta">
-        <h2>Escolha o tipo de crédito</h2>
-        <p className="secao__intro">Cada modalidade tem limites de valor, prazo e taxa próprios. É só clicar na que combina com você.</p>
-        <SeletorModalidade comImagem />
+        <Revelar>
+          <Carrossel slides={SLIDES} />
+        </Revelar>
       </section>
 
       <section className="secao secao--faixa">
         <div className="container">
-          <h2>Como funciona</h2>
-          <p className="secao__intro">Três passos simples, sem formulário longo e sem burocracia.</p>
+          <Revelar className="secao__topo">
+            <span className="rotulo rotulo--verde"><BarrasCrescentes />Como funciona</span>
+            <h2>Três passos, sem burocracia</h2>
+            <p className="secao__intro">Sem formulário longo e sem criar conta.</p>
+          </Revelar>
           <ul className="passos">
-            {PASSOS.map((passo) => (
-              <li key={passo.titulo} className="passos__item">
-                <span className="passos__icone"><Icone nome={passo.icone} tamanho={24} /></span>
+            {PASSOS.map((passo, indice) => (
+              <Revelar as="li" key={passo.titulo} atraso={indice * 100} className="passos__item">
+                <span className="passos__numero">{indice + 1}</span>
                 <h3>{passo.titulo}</h3>
                 <p>{passo.texto}</p>
-              </li>
+              </Revelar>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="secao secao--ameixa">
+        <div className="container">
+          <Revelar className="secao__topo">
+            <span className="rotulo"><BarrasCrescentes />Impacto no bolso</span>
+            <h2>O que muda no seu bolso ao simular</h2>
+            <p className="secao__intro">
+              Os números abaixo são calculados com o mesmo motor do simulador, a partir de um financiamento veicular de
+              R$ 50.000 em 48 meses a 2% ao mês. Pequenas escolhas mudam bastante o custo final.
+            </p>
+          </Revelar>
+          <ul className="impactos">
+            {IMPACTOS.map((item, indice) => (
+              <Revelar as="li" key={item.titulo} atraso={indice * 100} className="impactos__item">
+                <span className="impactos__icone"><Icone nome={item.icone} /></span>
+                <h3>{item.titulo}</h3>
+                <p className="impactos__numero">{item.numero}</p>
+                <p>{item.texto}</p>
+              </Revelar>
             ))}
           </ul>
         </div>
       </section>
 
       <section className="container secao">
-        <h2>O que muda no seu bolso ao simular</h2>
-        <p className="secao__intro">
-          Os números abaixo são calculados com o mesmo motor do simulador, a partir de um financiamento veicular de
-          R$ 50.000 em 48 meses a 2% ao mês. Pequenas escolhas mudam bastante o custo final.
-        </p>
-        <ul className="impactos">
-          {IMPACTOS.map((item) => (
-            <li key={item.titulo} className="impactos__item impactos__item--claro">
-              <span className="impactos__icone"><Icone nome={item.icone} /></span>
-              <h3>{item.titulo}</h3>
-              <p>{item.texto}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="container secao secao--curta">
         <div className="duas-colunas">
-          <div className="cartao cartao--espaco">
-            <Icone nome="pessoal" tamanho={28} />
+          <Revelar className="bloco-cor bloco-cor--ameixa">
+            <span className="bloco-cor__icone"><Icone nome="pessoal" tamanho={28} /></span>
             <h3>Para você</h3>
             <p>
               Compare propostas antes de aceitar uma parcela que parece pequena e esconde um custo total alto.
               Guarde cada simulação e acompanhe se ela foi enviada, aprovada ou recusada.
             </p>
-          </div>
-          <div className="cartao cartao--espaco">
-            <Icone nome="escudo" tamanho={28} />
+            <Link to="/simulador/pessoal" className="botao botao--branco">Simular agora</Link>
+          </Revelar>
+          <Revelar atraso={120} className="bloco-cor bloco-cor--verde">
+            <span className="bloco-cor__icone"><Icone nome="escudo" tamanho={28} /></span>
             <h3>Para sua empresa ou agência</h3>
             <p>
               Atendentes e gerentes deixam de refazer contas à mão: cadastre propostas por CPF, filtre por status ou
               faixa de valor e acompanhe total simulado, total aprovado e taxa de conversão.
             </p>
-          </div>
+            <Link to="/financiamentos" className="botao">Ver financiamentos</Link>
+          </Revelar>
         </div>
       </section>
 
-      <section className="container secao">
-        <h2>Perguntas frequentes</h2>
+      <section className="container secao secao--curta">
+        <Revelar className="secao__topo">
+          <span className="rotulo rotulo--verde"><BarrasCrescentes />Dúvidas</span>
+          <h2>Perguntas frequentes</h2>
+        </Revelar>
         <div className="faq">
-          {PERGUNTAS.map((item) => (
-            <details key={item.p}>
+          {PERGUNTAS.map((item, indice) => (
+            <Revelar as="details" key={item.p} atraso={indice * 70}>
               <summary>{item.p}</summary>
               <p>{item.r}</p>
-            </details>
+            </Revelar>
           ))}
         </div>
       </section>
 
-      <section className="chamada">
-        <div className="container chamada__linha">
+      <section className="container secao secao--curta">
+        <Revelar className="chamada">
           <div>
             <h2>Pronto para fazer a sua primeira simulação?</h2>
             <p>Leva menos de um minuto e você vê o custo total na hora.</p>
           </div>
           <Link to="/simulador/pessoal" className="botao botao--branco botao--grande">Simular agora</Link>
-        </div>
+        </Revelar>
       </section>
     </>
   );

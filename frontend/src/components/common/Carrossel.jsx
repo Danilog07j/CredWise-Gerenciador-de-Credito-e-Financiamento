@@ -4,6 +4,8 @@ import Icone from "./Icone.jsx";
 import Ilustracao from "./Ilustracao.jsx";
 
 const INTERVALO_MS = 6000;
+// Slides de fundo escuro usam botão branco; os claros usam o botão verde
+const TEMAS_ESCUROS = ["escuro", "verde"];
 
 /*
   slides: [{ id, tema, titulo, texto, ilustracao, to, rotulo }]
@@ -72,7 +74,7 @@ export default function Carrossel({ slides }) {
               <Link
                 to={slide.to}
                 tabIndex={i === indice ? 0 : -1}
-                className={slide.tema === "escuro" || slide.tema === "petroleo" ? "botao botao--branco botao--grande" : "botao botao--grande"}
+                className={TEMAS_ESCUROS.includes(slide.tema) ? "botao botao--branco botao--grande" : "botao botao--grande"}
               >
                 {slide.rotulo}
               </Link>

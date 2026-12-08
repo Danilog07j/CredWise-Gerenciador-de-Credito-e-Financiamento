@@ -21,6 +21,8 @@ const DESENHOS = {
   pausa: (<path d="M8 5v14M16 5v14" />),
   tocar: (<path d="M8 5l11 7-11 7z" />),
   nuvem: (<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18z" />),
+  cima: (<path d="M12 19V5M5 12l7-7 7 7" />),
+  chevron: (<path d="M6 9l6 6 6-6" />),
 };
 
 export default function Icone({ nome, tamanho = 22 }) {
