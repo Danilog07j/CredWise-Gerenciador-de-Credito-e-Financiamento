@@ -179,4 +179,4 @@ Os dados armazenados no navegador pertencem ao perfil e ao navegador utilizados.
 
 ## Identidade visual
 
-A interface utiliza uma paleta baseada em verde e azul-petróleo, com tipografia Plus Jakarta Sans e Inter. O layout foi desenvolvido para apresentar os dados financeiros, simulações, tabelas e indicadores de maneira organizada em telas de diferentes tamanhos.
+A interface utiliza uma paleta baseada em verde e azul-petróleo, com tipografia Sora e Inter. O layout foi desenvolvido para apresentar os dados financeiros, simulações, tabelas e indicadores de maneira organizada em telas de diferentes tamanhos.
