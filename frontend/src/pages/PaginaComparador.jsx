@@ -10,6 +10,8 @@ import { LISTA_MODALIDADES, SISTEMAS } from "../config/modalidades.js";
 import { compararModalidades, criarProposta, ErroValidacao } from "../services/propostaService.js";
 import { formatarCpf, somenteDigitos } from "../utils/formatadores.js";
 import { paraNumero, validarCliente } from "../utils/validadores.js";
+import CabecalhoPagina from "../components/common/CabecalhoPagina.jsx";
+import Revelar from "../components/common/Revelar.jsx";
 
 const taxasPadrao = Object.fromEntries(LISTA_MODALIDADES.map((m) => [m.chave, String(m.taxaPadrao)]));
 const PADRAO = { valor: "60000", prazo: "60", sistema: "PRICE", taxas: taxasPadrao };
@@ -79,16 +81,17 @@ export default function PaginaComparador() {
   };
 
   return (
-    <div className="container pagina">
-      <header className="pagina__topo">
-        <h1>Comparar modalidades</h1>
-        <p>
-          Use o mesmo valor e o mesmo prazo nas três modalidades. Cada uma usa a sua taxa, que você pode ajustar na
-          tabela. O prazo de 60 meses é aceito pelas três.
-        </p>
-      </header>
+    <>
+      <CabecalhoPagina
+        rotulo="Comparador"
+        titulo="Comparar modalidades"
+        texto="Use o mesmo valor e o mesmo prazo nas três modalidades. Cada uma usa a sua taxa, que você pode ajustar na tabela. O prazo de 60 meses é aceito pelas três."
+        ilustracao="comparar"
+      />
 
-      <section className="cartao" aria-label="Parâmetros da comparação">
+      <div className="container pagina">
+
+      <Revelar as="section" className="cartao" aria-label="Parâmetros da comparação">
         <p className="formulario__nota"><span className="obrigatorio">*</span> Campos obrigatórios</p>
         <div className="comparador__grupos">
           <fieldset className="grupo">
@@ -136,7 +139,7 @@ export default function PaginaComparador() {
             <p className="texto-suave">Obrigatórios somente ao salvar uma proposta.</p>
           </fieldset>
         </div>
-      </section>
+      </Revelar>
 
       {mensagem && (
         <Aviso tipo={mensagem.tipo} titulo={mensagem.titulo}>
@@ -145,7 +148,7 @@ export default function PaginaComparador() {
       )}
 
       {itensGrafico.length > 0 && (
-        <section className="cartao" aria-label="Gráfico de custo total">
+        <Revelar as="section" className="cartao" aria-label="Gráfico de custo total">
           <GraficoColunas
             titulo="Total pago por modalidade"
             itens={itensGrafico}
@@ -154,12 +157,13 @@ export default function PaginaComparador() {
               { rotulo: "Juros", classe: "seg-verde" },
             ]}
           />
-        </section>
+        </Revelar>
       )}
 
-      <section className="cartao cartao--solto" aria-label="Resultado da comparação">
+      <Revelar as="section" className="cartao cartao--solto" aria-label="Resultado da comparação">
         <TabelaComparativa comparacao={comparacao} taxas={form.taxas} aoMudarTaxa={mudarTaxa} aoSalvar={salvarOpcao} />
-      </section>
-    </div>
+      </Revelar>
+      </div>
+    </>
   );
 }

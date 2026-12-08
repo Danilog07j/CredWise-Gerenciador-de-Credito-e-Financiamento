@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { simular } from "../calculos/index.js";
 import { LISTA_MODALIDADES } from "../config/modalidades.js";
 import { formatarMoeda, formatarPercentual } from "../utils/formatadores.js";
+import CabecalhoPagina from "../components/common/CabecalhoPagina.jsx";
+import Revelar from "../components/common/Revelar.jsx";
 
 const EXEMPLO_PRICE = { valor: 10000, prazo: 12, taxaMensal: 2, sistema: "PRICE" };
 const EXEMPLO_SAC = { valor: 12000, prazo: 12, taxaMensal: 2, sistema: "SAC" };
@@ -24,16 +26,15 @@ export default function PaginaAjuda() {
   const sac = simular(EXEMPLO_SAC);
 
   return (
-    <div className="container pagina pagina--texto">
-      <header className="pagina__topo">
-        <h1>Como funcionam os cálculos</h1>
-        <p>
-          Todas as simulações usam taxa mensal em percentual (1,1 significa 1,1% ao mês), prazo em meses e
-          arredondamento para centavos. Abaixo, cada sistema com um exemplo que você pode conferir no simulador.
-        </p>
-      </header>
+    <>
+      <CabecalhoPagina
+        rotulo="Ajuda"
+        titulo="Como funcionam os cálculos"
+        texto="Todas as simulações usam taxa mensal em percentual (1,1 significa 1,1% ao mês), prazo em meses e arredondamento para centavos. Abaixo, cada sistema com um exemplo que você pode conferir no simulador."
+      />
 
-      <section className="cartao cartao--espaco">
+      <div className="container pagina pagina--texto">
+      <Revelar as="section" className="cartao cartao--espaco">
         <h2>Sistema Price: parcelas fixas</h2>
         <p>
           A parcela é igual do primeiro ao último mês. No começo, boa parte dela paga juros; com o tempo, cresce a
@@ -46,9 +47,9 @@ export default function PaginaAjuda() {
           <strong>{formatarMoeda(price.parcela)}</strong>. O total pago é {formatarMoeda(price.totalPago)} (parcela × 12),
           sendo {formatarMoeda(price.totalJuros)} de juros.
         </p>
-      </section>
+      </Revelar>
 
-      <section className="cartao cartao--espaco">
+      <Revelar as="section" className="cartao cartao--espaco">
         <h2>Sistema SAC: parcelas decrescentes</h2>
         <p>
           Todo mês você amortiza o mesmo valor da dívida e paga juros sobre o saldo que sobrou. Como o saldo cai, os
@@ -61,24 +62,24 @@ export default function PaginaAjuda() {
           R$ 1.000,00 por mês. A primeira parcela é <strong>{formatarMoeda(sac.primeiraParcela)}</strong> (1.000 + 12.000 × 2%),
           a última é <strong>{formatarMoeda(sac.ultimaParcela)}</strong> e o total de juros é {formatarMoeda(sac.totalJuros)}.
         </p>
-      </section>
+      </Revelar>
 
-      <section className="cartao cartao--espaco">
+      <Revelar as="section" className="cartao cartao--espaco">
         <h2>Qual escolher?</h2>
         <p>
           O Price começa com parcela menor e cabe melhor em um orçamento apertado no início, mas costuma ter mais
           juros no total. O SAC começa com parcela maior e termina pagando menos juros. A comparação de modalidades
           do CredWise mostra a diferença em reais e em percentual.
         </p>
-      </section>
+      </Revelar>
 
-      <h2>Exemplos por modalidade</h2>
+      <Revelar><h2>Exemplos por modalidade</h2></Revelar>
       <div className="exemplos">
-        {LISTA_MODALIDADES.map((m) => {
+        {LISTA_MODALIDADES.map((m, indice) => {
           const exemplo = EXEMPLOS[m.chave];
           const r = simular(exemplo);
           return (
-            <article key={m.chave} className="cartao cartao--espaco">
+            <Revelar as="article" key={m.chave} atraso={indice * 80} className="cartao cartao--espaco">
               <h3>{m.rotulo}</h3>
               <p>{TEXTOS[m.chave]}</p>
               <p className="texto-suave">
@@ -93,12 +94,12 @@ export default function PaginaAjuda() {
                 <div><dt>Total de juros</dt><dd>{formatarMoeda(r.totalJuros)}</dd></div>
               </dl>
               <Link to={`/simulador/${m.slug}`} className="botao botao--contorno">Simular {m.rotuloCurto.toLowerCase()}</Link>
-            </article>
+            </Revelar>
           );
         })}
       </div>
 
-      <section className="cartao cartao--espaco">
+      <Revelar as="section" className="cartao cartao--espaco">
         <h2>Como ler os resultados</h2>
         <ul className="lista">
           <li><strong>Valor total pago:</strong> soma de todas as parcelas.</li>
@@ -111,7 +112,8 @@ export default function PaginaAjuda() {
           Contratos reais podem incluir tarifas, seguros e impostos. Aqui, o cálculo considera apenas valor, prazo e
           taxa de juros.
         </p>
-      </section>
-    </div>
+      </Revelar>
+      </div>
+    </>
   );
 }

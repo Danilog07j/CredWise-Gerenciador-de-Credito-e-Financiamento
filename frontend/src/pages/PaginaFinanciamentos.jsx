@@ -13,6 +13,8 @@ import { STATUS } from "../config/status.js";
 import { usePropostas } from "../hooks/usePropostas.js";
 import { somenteDigitos } from "../utils/formatadores.js";
 import { paraNumero } from "../utils/validadores.js";
+import CabecalhoPagina from "../components/common/CabecalhoPagina.jsx";
+import Revelar from "../components/common/Revelar.jsx";
 
 const FILTROS_INICIAIS = { busca: "", status: "", valorMin: "", valorMax: "" };
 const COR_DO_STATUS = {
@@ -99,21 +101,20 @@ export default function PaginaFinanciamentos() {
     navigate(`/simulador/${MODALIDADES[proposta.modalidade].slug}`, { state: { proposta } });
 
   return (
-    <div className="container pagina">
-      <header className="pagina__topo pagina__topo--linha">
-        <div>
-          <h1>Financiamentos</h1>
-          <p>Todas as propostas que você salvou, organizadas por modalidade.</p>
-        </div>
-        <div className="acoes">
-          <Link to="/financiamentos/comparar" className="botao botao--contorno">
-            <Icone nome="comparar" tamanho={18} /> Comparar modalidades
-          </Link>
-          <Link to="/simulador/pessoal" className="botao">Nova simulação</Link>
-        </div>
-      </header>
+    <>
+      <CabecalhoPagina
+        rotulo="Financiamentos"
+        titulo="Suas propostas em um só lugar"
+        texto="Todas as propostas que você salvou, organizadas por modalidade."
+      >
+        <Link to="/simulador/pessoal" className="botao">Nova simulação</Link>
+        <Link to="/financiamentos/comparar" className="botao botao--branco">
+          <Icone nome="comparar" tamanho={18} /> Comparar modalidades
+        </Link>
+      </CabecalhoPagina>
 
-      <div className={origem === "servidor" && !carregando ? "conexao conexao--ok" : "conexao"} role="status">
+      <div className="container pagina">
+      <Revelar className={origem === "servidor" && !carregando ? "conexao conexao--ok" : "conexao"} role="status">
         {carregando ? <span className="spinner" aria-hidden="true" /> : <Icone nome="nuvem" tamanho={18} />}
         <span>
           {carregando
@@ -123,23 +124,23 @@ export default function PaginaFinanciamentos() {
               : "Servidor indisponível: mostrando os dados salvos neste navegador."}
         </span>
         <button type="button" className="botao botao--texto" onClick={recarregar} disabled={carregando}>Atualizar</button>
-      </div>
+      </Revelar>
 
       {erro && <Aviso tipo="erro" titulo="Não foi possível concluir a operação">{erro}</Aviso>}
       {sucesso && <Aviso tipo="sucesso" titulo="Operação concluída">{sucesso}</Aviso>}
 
       <div className="painel">
-        <ResumoIndicadores propostas={propostas} />
-        <section className="cartao" aria-label="Valor por status">
+        <Revelar><ResumoIndicadores propostas={propostas} /></Revelar>
+        <Revelar as="section" className="cartao" aria-label="Valor por status">
           {propostas.length === 0 ? (
             <p className="texto-suave">O gráfico de valores por status aparece quando houver propostas salvas.</p>
           ) : (
             <GraficoColunas titulo="Valor das propostas por status" itens={valorPorStatus} />
           )}
-        </section>
+        </Revelar>
       </div>
 
-      <div className="abas" role="tablist" aria-label="Modalidades">
+      <Revelar className="abas" role="tablist" aria-label="Modalidades">
         {LISTA_MODALIDADES.map((m) => {
           const quantidade = propostas.filter((p) => p.modalidade === m.chave).length;
           return (
@@ -157,9 +158,9 @@ export default function PaginaFinanciamentos() {
             </button>
           );
         })}
-      </div>
+      </Revelar>
 
-      <section className="cartao" role="tabpanel" aria-label={`Propostas de crédito ${MODALIDADES[aba].rotuloCurto}`}>
+      <Revelar as="section" className="cartao" role="tabpanel" aria-label={`Propostas de crédito ${MODALIDADES[aba].rotuloCurto}`}>
         <div className="filtros">
           <label>
             Buscar por CPF, ID ou nome
@@ -202,7 +203,7 @@ export default function PaginaFinanciamentos() {
         ) : (
           <TabelaPropostas propostas={filtradas} selecionadaId={selecionadaId} aoSelecionar={setSelecionadaId} />
         )}
-      </section>
+      </Revelar>
 
       {selecionada && (
         <DetalheProposta
@@ -235,6 +236,7 @@ export default function PaginaFinanciamentos() {
           aoCancelar={() => setConfirmacao(null)}
         />
       )}
-    </div>
+      </div>
+    </>
   );
 }

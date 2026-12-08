@@ -3,7 +3,8 @@ import { Link, Navigate, useLocation, useNavigate, useParams } from "react-route
 import { lerUltimoCliente, salvarUltimoCliente } from "../api/clientesApi.js";
 import { lerRascunho, salvarRascunho } from "../api/rascunhoApi.js";
 import Aviso from "../components/common/Aviso.jsx";
-import Ilustracao from "../components/common/Ilustracao.jsx";
+import CabecalhoPagina from "../components/common/CabecalhoPagina.jsx";
+import Revelar from "../components/common/Revelar.jsx";
 import FormularioSimulacao from "../components/simulador/FormularioSimulacao.jsx";
 import ResultadoSimulacao from "../components/simulador/ResultadoSimulacao.jsx";
 import SeletorModalidade from "../components/simulador/SeletorModalidade.jsx";
@@ -106,55 +107,60 @@ function Simulador({ modalidade, propostaEdicao }) {
 
   if (previa && resultado) {
     return (
-      <div className="container pagina">
-        <header className="pagina__topo">
-          <div>
-            <h1>Prévia da simulação</h1>
-            <p>Confira o resultado de {modalidade.rotulo.toLowerCase()}. Gostou? Salve a proposta; se não, volte e ajuste os valores.</p>
+      <>
+        <CabecalhoPagina
+          rotulo="Prévia"
+          titulo="Prévia da simulação"
+          texto={`Confira o resultado de ${modalidade.rotulo.toLowerCase()}. Gostou? Salve a proposta; se não, volte e ajuste os valores.`}
+        />
+
+        <div className="container pagina">
+          <div className="simulador__previa">
+            <div className="simulador__acoes">
+              <button type="button" className="botao botao--contorno botao--grande" onClick={voltarParaEditar}>
+                Voltar e ajustar valores
+              </button>
+              <button type="button" className="botao botao--grande botao--cheio" onClick={salvar} disabled={salvando}>
+                {salvando ? "Salvando..." : editando ? "Atualizar proposta" : "Salvar proposta"}
+              </button>
+            </div>
+
+            {mensagem && (
+              <Aviso tipo={mensagem.tipo} titulo={mensagem.tipo === "sucesso" ? "Proposta salva" : "Não foi possível salvar"}>
+                {mensagem.texto}{" "}
+                {mensagem.tipo === "sucesso" && <Link to="/financiamentos">Ver em Financiamentos</Link>}
+              </Aviso>
+            )}
+
+            <Revelar>
+              <ResultadoSimulacao {...dados} resultado={resultado} />
+            </Revelar>
+            <Revelar>
+              <TabelaAmortizacao linhas={tabela} />
+            </Revelar>
           </div>
-        </header>
-
-        <div className="simulador__previa">
-          <div className="simulador__acoes">
-            <button type="button" className="botao botao--grande" onClick={voltarParaEditar}>
-              Voltar e ajustar valores
-            </button>
-            <button type="button" className="botao botao--grande botao--cheio" onClick={salvar} disabled={salvando}>
-              {salvando ? "Salvando..." : editando ? "Atualizar proposta" : "Salvar proposta"}
-            </button>
-          </div>
-
-          {mensagem && (
-            <Aviso tipo={mensagem.tipo} titulo={mensagem.tipo === "sucesso" ? "Proposta salva" : "Não foi possível salvar"}>
-              {mensagem.texto}{" "}
-              {mensagem.tipo === "sucesso" && <Link to="/financiamentos">Ver em Financiamentos</Link>}
-            </Aviso>
-          )}
-
-          <ResultadoSimulacao {...dados} resultado={resultado} />
-          <TabelaAmortizacao linhas={tabela} />
         </div>
-      </div>
+      </>
     );
   }
 
   return (
-    <div className="container pagina">
-      <header className="pagina__topo pagina__topo--ilustrado">
-        <div>
-          <h1>{editando ? "Editar proposta" : `Simulação de ${modalidade.rotulo.toLowerCase()}`}</h1>
-          <p>
-            {editando
-              ? `Altere os valores de ${propostaEdicao.cliente.nome}. Os cálculos são refeitos ao salvar.`
-              : "Vamos simular? Preencha os campos e veja a prévia quando quiser."}
-          </p>
-        </div>
-        <Ilustracao nome={modalidade.slug} className="ilustracao--topo" />
-      </header>
+    <>
+      <CabecalhoPagina
+        rotulo="Simulador"
+        titulo={editando ? "Editar proposta" : `Simulação de ${modalidade.rotulo.toLowerCase()}`}
+        texto={
+          editando
+            ? `Altere os valores de ${propostaEdicao.cliente.nome}. Os cálculos são refeitos ao salvar.`
+            : "Vamos simular? Preencha os campos e veja a prévia quando quiser."
+        }
+        ilustracao={modalidade.slug}
+      />
 
+      <div className="container pagina">
       <SeletorModalidade selecionada={modalidade.chave} bloqueado={editando} />
 
-      <section className="cartao simulador__form simulador__form--unico" aria-label="Dados da simulação">
+      <Revelar as="section" className="cartao simulador__form simulador__form--unico" aria-label="Dados da simulação">
         <FormularioSimulacao
           modalidade={modalidade}
           form={form}
@@ -177,8 +183,9 @@ function Simulador({ modalidade, propostaEdicao }) {
         {mensagem && mensagem.tipo === "erro" && (
           <Aviso tipo="erro" titulo="Não foi possível salvar">{mensagem.texto}</Aviso>
         )}
-      </section>
-    </div>
+      </Revelar>
+      </div>
+    </>
   );
 }
 
