@@ -1,11 +1,8 @@
-//IMPORTS
-
 const { calcularSac, calcularPrice } = require("../calculos/amortizacao");
 const fs = require("fs/promises");
 const path = require("path");
 const crypto = require("crypto");
 
-//CONSTANTES
 const CAMINHO_ARQUIVO = path.join(__dirname, "..", "data", "propostas.json");
 
 const TRANSICOES = {
@@ -48,8 +45,6 @@ class ErroNegocio extends Error {
     this.tipo = tipo;
   }
 }
-
-//Infraestrutura e Funções
 
 const lerArquivo = async () => {
   try {
